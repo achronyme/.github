@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://achrony.me">Website</a> &middot;
-  <a href="https://docs.achrony.me">Docs</a> &middot;
+  <a href="https://achrony.me/docs">Docs</a> &middot;
   <a href="https://achrony.me/playground">Playground</a> &middot;
   <a href="https://github.com/achronyme/achronyme">GitHub</a>
 </p>
