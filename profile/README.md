@@ -24,16 +24,16 @@
 Achronyme is a Rust-powered language with **dual execution**: a full-featured VM for general programming and an optimized circuit compiler for ZK proofs. One syntax, two backends.
 
 ```javascript
-// Define what gets proven
-prove membership(public: [root, nullifier]) {
-    witness secret
-    witness path[8]
-    witness direction[8]
+// Prove a Poseidon commitment — inline, no ceremony
+let secret = 0p12345
+let blinding = 0p98765
+let commitment = poseidon(secret, blinding)
 
-    let hash = poseidon(secret, 0)
-    let computed = merkle_verify(hash, path, direction)
-    assert_eq(computed, root)
+let proof = prove(commitment: Public) {
+    assert_eq(poseidon(secret, blinding), commitment)
 }
+
+assert(verify_proof(proof)) // Groth16, verifiable on-chain
 ```
 
 ### Highlights
